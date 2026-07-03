@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  wide?: boolean;
+}
+
+const { title, description = 'Personal site of Marc Mekhanik', wide = false } = Astro.props;
+const path = Astro.url.pathname;
+const current = (prefix: string) =>
+  (prefix === '/' ? path === '/' : path.startsWith(prefix)) ? 'page' : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site">
+      <a class="name" href="/">Marc Mekhanik</a>
+      <nav>
+        <a href="/" aria-current={current('/')}>Home</a>
+        <a href="/blog/" aria-current={current('/blog')}>Blog</a>
+        <a href="/photos/" aria-current={current('/photos')}>Photos</a>
+      </nav>
+    </header>
+    <main class={wide ? 'wide' : undefined}>
+      <slot />
+    </main>
+  </body>
+</html>

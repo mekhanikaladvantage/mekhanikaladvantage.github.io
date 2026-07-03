@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+---
+
+<Base title="Marc Mekhanik">
+  <h1>Hi, I'm Marc.</h1>
+  <p>
+    <!-- TODO: write a short intro about yourself here. -->
+    Welcome to my corner of the internet. I write occasionally on the
+    <a href="/blog/">blog</a> and post <a href="/photos/">photos</a> I've taken.
+  </p>
+
+  <h2>Contact</h2>
+  <ul class="contact">
+    <li>Email: <a href="mailto:marc.mekhanik@gmail.com">marc.mekhanik@gmail.com</a></li>
+    <li>GitHub: <a href="https://github.com/mekhanikaladvantage">github.com/mekhanikaladvantage</a></li>
+    <!-- TODO: replace the placeholder URL below with your real LinkedIn profile. -->
+    <li>LinkedIn: <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE">linkedin.com/in/YOUR-LINKEDIN-HANDLE</a></li>
+  </ul>
+
+  {posts.length > 0 && (
+    <>
+      <h2>Recent posts</h2>
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>
+              {post.data.date.toISOString().slice(0, 10)}
+            </time>
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</Base>
